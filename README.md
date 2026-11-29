@@ -20,7 +20,8 @@ export MOKY_TOKEN="$(python3 scripts/moky.py token)"
 python3 scripts/moky.py find 机甲                    # 关键词（名称、介绍、分类）
 python3 scripts/moky.py find --cat 解谜 --limit 10   # 分类：动作 射击 跑酷 治愈 休闲 策略 解谜 竞速（还有 多人联机）
 python3 scripts/moky.py find --sort plays            # 最多人玩
-python3 scripts/moky.py find --region intl puzzle    # 海外站 moky.ai
+python3 scripts/moky.py find --region intl --lang en puzzle   # 海外站 moky.ai，英文
+python3 scripts/moky.py find --cat 射击,多人联机   # 多个分类同时满足
 python3 scripts/moky.py find 塔防 --json             # 给程序用的 JSON
 ```
 

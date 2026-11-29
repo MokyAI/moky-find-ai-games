@@ -40,11 +40,17 @@ When the request is really about something else, hand over to the sibling skill 
 
 ```bash
 python3 scripts/moky.py find 机甲                      # keyword (title, intro, category)
-python3 scripts/moky.py find --cat 解谜 --limit 10     # category: 动作 射击 跑酷 治愈 休闲 策略 解谜 竞速 (also 多人联机)
+python3 scripts/moky.py find --cat 解谜 --limit 10     # category: 动作 射击 跑酷 治愈 休闲 策略 解谜 竞速 多人联机 …
 python3 scripts/moky.py find --sort plays --limit 10   # most played
 python3 scripts/moky.py find --region intl --lang en puzzle   # international site moky.ai, English text
 python3 scripts/moky.py find 塔防 --json               # machine-readable
 ```
+
+Tips:
+- **Several conditions at once:** comma-separate categories — all must match: `find --cat 射击,多人联机`. A keyword plus a category also works: `find 塔防 --cat 策略`.
+- **Sorting:** `--sort plays` is the default. Many games still have very few plays, so when the counts are all small, pick by how well each game fits the request (genre, players, device) and say so — don't call a game "popular" because it has 3 plays.
+- **English users:** always pass `--region intl --lang en`; the output is then fully English.
+- **Check the token without searching:** `python3 scripts/moky.py whoami`.
 
 Default region is `cn` (moky.com.cn, Chinese); use `--region intl --lang en` for English-speaking users. `find` checks the token first and stops if it's missing or expired.
 
