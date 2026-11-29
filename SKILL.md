@@ -53,6 +53,7 @@ Tips:
 - **Sorting:** `--sort plays` is the default. Many games still have very few plays, so when the counts are all small, pick by how well each game fits the request (genre, players, device) and say so — don't call a game "popular" because it has 3 plays.
 - **English users:** always pass `--region intl --lang en`; the output is then fully English.
 - **Check the token without searching:** `python3 scripts/moky.py whoami`.
+- **Newly released games:** with a keyword, results also include games that are live but not yet featured in New Releases (category ends with 新上架). They only show up in keyword searches — never in browsing, sorting or recommendation lists, however many plays they have. Present them as new releases, not as recommendations.
 
 Default region is `cn` (moky.com.cn, Chinese); use `--region intl --lang en` for English-speaking users. `find` checks the token first and stops if it's missing or expired.
 
